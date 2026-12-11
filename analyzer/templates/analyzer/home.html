@@ -866,6 +866,165 @@
         visibility: hidden;
         pointer-events: none;
       }
+
+      /* Editorial composition */
+      .hero {
+        padding: 24px 0 56px;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+        align-items: stretch;
+      }
+      .hero-copy-panel {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        min-width: 0;
+        min-height: 570px;
+        padding: clamp(32px, 4vw, 58px);
+        color: #f5f8ee;
+        background: var(--green);
+      }
+      .hero-copy-panel .eyebrow {
+        color: #c9d9c9;
+      }
+      .hero-copy-panel .eyebrow::before {
+        background: var(--lime);
+      }
+      .hero-copy-panel h1 {
+        margin: 40px 0 24px;
+        font-size: clamp(48px, 5vw, 74px);
+        line-height: 1.02;
+      }
+      .hero-copy-panel .serif,
+      [data-theme="dark"] .hero-copy-panel .serif {
+        color: var(--lime);
+      }
+      .hero-copy-panel .hero-copy {
+        max-width: 380px;
+        color: #e0ebe0;
+      }
+      .hero-copy-panel .actions {
+        gap: 24px;
+      }
+      .hero-copy-panel .button {
+        background: var(--lime);
+        border-color: var(--lime);
+        color: #172a27;
+      }
+      .hero-copy-panel .button:hover {
+        background: #e6f7a7;
+      }
+      .hero-copy-panel .text-link {
+        color: #f5f8ee;
+        border-color: #9eb69f;
+      }
+      .hero-copy-panel .text-link:hover {
+        color: var(--lime);
+      }
+      .hero-copy-panel .hero-meta {
+        margin-top: auto;
+        padding-top: 40px;
+        color: #c9d9c9;
+      }
+      .hero-copy-panel .hero-meta span + span {
+        border-color: #829e88;
+      }
+      .hero-visual {
+        min-height: 570px;
+        padding: 0;
+        overflow: hidden;
+        border: 0;
+        box-shadow: none;
+        background: #cdd7c9;
+      }
+      .hero-image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .visual-bar {
+        position: absolute;
+        z-index: 1;
+        top: 16px;
+        left: 16px;
+        right: 16px;
+      }
+      .hero-visual .plan {
+        position: absolute;
+        right: 18px;
+        bottom: 86px;
+        width: min(42%, 235px);
+        border: 7px solid #fffefa;
+        box-shadow: 0 8px 26px #172a2733;
+      }
+      .hero-visual .plan-label {
+        display: none;
+      }
+      .visual-bottom {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        min-height: 68px;
+      }
+      .section-title {
+        letter-spacing: -0.045em;
+      }
+      .workspace-copy {
+        background: var(--green);
+        color: #f5f8ee;
+      }
+      .workspace-copy p,
+      .workspace-copy .notice,
+      .workspace-copy .step {
+        color: #d7e5d7;
+      }
+      .workspace-copy .notice {
+        border-color: #71917a;
+      }
+      .workspace-copy .notice b {
+        color: var(--lime);
+      }
+      .workspace-copy .pill {
+        color: #f5f8ee;
+        border-color: #71917a;
+      }
+      .feature-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+      }
+      .feature {
+        grid-column: span 4;
+        min-height: 210px;
+        padding: 27px;
+      }
+      .feature:first-child {
+        grid-column: span 6;
+        background: var(--green);
+        border-color: var(--green);
+        color: #f5f8ee;
+      }
+      .feature:nth-child(2),
+      .feature:nth-child(3) {
+        grid-column: span 3;
+      }
+      .feature:first-child .feature-num {
+        color: #d7e5d7;
+        border-color: #71917a;
+      }
+      .feature:first-child .feature-index {
+        color: var(--lime);
+      }
+      .feature:first-child h3 {
+        font-size: clamp(22px, 2vw, 28px);
+      }
+      .feature:first-child p {
+        color: #e0ebe0;
+        max-width: 410px;
+      }
       @media (hover: hover) {
         .nav-links a:hover::after {
           transform: scaleX(1);
@@ -893,13 +1052,19 @@
           gap: 18px;
         }
         .hero-grid {
-          gap: 32px;
+          gap: 0;
         }
         .section {
           padding: 64px 0;
         }
         .feature-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .feature,
+        .feature:first-child,
+        .feature:nth-child(2),
+        .feature:nth-child(3) {
+          grid-column: auto;
         }
       }
       @media (max-width: 850px) {
@@ -934,7 +1099,13 @@
         }
         .hero-grid {
           grid-template-columns: 1fr;
-          gap: 32px;
+          gap: 0;
+        }
+        .hero-copy-panel {
+          min-height: 0;
+        }
+        .hero-visual {
+          min-height: 470px;
         }
       }
       @media (max-width: 700px) {
@@ -942,11 +1113,24 @@
           width: calc(100% - 36px);
         }
         .hero {
-          padding: 42px 0 48px;
+          padding: 18px 0 40px;
         }
         .hero-grid {
           grid-template-columns: 1fr;
-          gap: 32px;
+          gap: 0;
+        }
+        .hero-copy-panel {
+          padding: 32px 26px;
+        }
+        .hero-copy-panel h1 {
+          margin-top: 32px;
+          font-size: clamp(42px, 10vw, 60px);
+        }
+        .hero-visual {
+          min-height: 380px;
+        }
+        .hero-visual .plan {
+          width: min(42%, 200px);
         }
         h1 {
           font-size: clamp(36px, 9vw, 60px);
@@ -1105,10 +1289,10 @@
     <main id="main">
       <section class="hero">
         <div class="wrap hero-grid">
-          <div>
+          <div class="hero-copy-panel">
             <div class="eyebrow mono">Прототип / DWG · DXF</div>
             <h1>
-              Чертежи,<br />помещения,<br /><span class="serif">площади.</span>
+              Чертежи<br />и данные<br /><span class="serif">проекта.</span>
             </h1>
             <p class="hero-copy">
               Прототип сервиса для архитектурных планов. Анализ файлов пока в
@@ -1124,8 +1308,15 @@
             </div>
           </div>
           <div class="hero-visual">
+            <img
+              class="hero-image"
+              src="{% static 'analyzer/images/architecture-hero.jpg' %}"
+              alt="Современное здание из светлого бетона"
+              fetchpriority="high"
+              decoding="async"
+            />
             <div class="visual-bar mono">
-              <strong>План / 01</strong><span>Демонстрация</span
+              <strong>Архитектура</strong><span>Иллюстрация</span
               ><span class="visual-dots" aria-hidden="true"
                 ><i></i><i></i><i></i
               ></span>
