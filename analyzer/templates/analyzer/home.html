@@ -381,16 +381,6 @@
       .visual-bar strong {
         color: var(--ink);
       }
-      .visual-dots {
-        display: flex;
-        gap: 4px;
-      }
-      .visual-dots i {
-        width: 5px;
-        height: 5px;
-        border-radius: 50%;
-        background: var(--quiet);
-      }
       .plan {
         position: relative;
         overflow: hidden;
@@ -400,21 +390,6 @@
         display: block;
         width: 100%;
         height: auto;
-      }
-      .plan-label {
-        position: absolute;
-        left: 18px;
-        bottom: 16px;
-        padding: 11px 13px;
-        color: var(--muted);
-        background: var(--surface);
-        box-shadow: 0 4px 20px #2c49331c;
-      }
-      .plan-label strong {
-        display: block;
-        margin: 4px 0;
-        color: var(--ink);
-        font-size: 12px;
       }
       .visual-bottom {
         display: flex;
@@ -444,7 +419,7 @@
       }
       .strip-inner {
         display: grid;
-        grid-template-columns: 1.3fr repeat(3, 1fr);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         align-items: center;
         min-height: 82px;
       }
@@ -932,44 +907,44 @@
         border-color: #829e88;
       }
       .hero-visual {
+        display: flex;
+        flex-direction: column;
         min-height: 570px;
         padding: 0;
         overflow: hidden;
-        border: 0;
+        background: #eef2e8;
+        border: 1px solid var(--line);
         box-shadow: none;
-        background: #cdd7c9;
-      }
-      .hero-image {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
       }
       .visual-bar {
-        position: absolute;
-        z-index: 1;
-        top: 16px;
-        left: 16px;
-        right: 16px;
+        position: static;
+        border-bottom: 1px solid var(--line);
       }
       .hero-visual .plan {
-        position: absolute;
-        right: 18px;
-        bottom: 86px;
-        width: min(42%, 235px);
-        border: 7px solid #fffefa;
-        box-shadow: 0 8px 26px #172a2733;
+        position: relative;
+        display: flex;
+        flex: 1;
+        align-items: center;
+        justify-content: center;
+        min-height: 0;
+        width: 100%;
       }
-      .hero-visual .plan-label {
-        display: none;
+      .hero-visual .plan svg {
+        max-width: 620px;
+        max-height: 430px;
       }
       .visual-bottom {
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
+        position: static;
         min-height: 68px;
+        color: var(--ink);
+        background: var(--surface);
+        border-top: 1px solid var(--line);
+      }
+      .visual-bottom .mono {
+        color: var(--quiet);
+      }
+      .visual-index {
+        color: var(--accent);
       }
       .section-title {
         letter-spacing: -0.045em;
@@ -993,37 +968,9 @@
         color: #f5f8ee;
         border-color: #71917a;
       }
-      .feature-grid {
-        grid-template-columns: repeat(12, minmax(0, 1fr));
-      }
       .feature {
-        grid-column: span 4;
-        min-height: 210px;
+        min-height: 200px;
         padding: 27px;
-      }
-      .feature:first-child {
-        grid-column: span 6;
-        background: var(--green);
-        border-color: var(--green);
-        color: #f5f8ee;
-      }
-      .feature:nth-child(2),
-      .feature:nth-child(3) {
-        grid-column: span 3;
-      }
-      .feature:first-child .feature-num {
-        color: #d7e5d7;
-        border-color: #71917a;
-      }
-      .feature:first-child .feature-index {
-        color: var(--lime);
-      }
-      .feature:first-child h3 {
-        font-size: clamp(22px, 2vw, 28px);
-      }
-      .feature:first-child p {
-        color: #e0ebe0;
-        max-width: 410px;
       }
       @media (hover: hover) {
         .nav-links a:hover::after {
@@ -1059,12 +1006,6 @@
         }
         .feature-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-        .feature,
-        .feature:first-child,
-        .feature:nth-child(2),
-        .feature:nth-child(3) {
-          grid-column: auto;
         }
       }
       @media (max-width: 850px) {
@@ -1128,9 +1069,6 @@
         }
         .hero-visual {
           min-height: 380px;
-        }
-        .hero-visual .plan {
-          width: min(42%, 200px);
         }
         h1 {
           font-size: clamp(36px, 9vw, 60px);
@@ -1308,24 +1246,14 @@
             </div>
           </div>
           <div class="hero-visual">
-            <img
-              class="hero-image"
-              src="{% static 'analyzer/images/architecture-hero.jpg' %}"
-              alt="Современное здание из светлого бетона"
-              fetchpriority="high"
-              decoding="async"
-            />
             <div class="visual-bar mono">
-              <strong>Архитектура</strong><span>Иллюстрация</span
-              ><span class="visual-dots" aria-hidden="true"
-                ><i></i><i></i><i></i
-              ></span>
+              <strong>План этажа / 01</strong><span>Схема · пример</span>
             </div>
             <div class="plan">
               <svg
                 viewBox="0 0 620 455"
                 role="img"
-                aria-label="Схематичный план помещений"
+                aria-label="Пример схемы помещений, не в масштабе"
               >
                 <defs>
                   <pattern
@@ -1349,12 +1277,6 @@
                   />
                   <path d="M75 34l10 8m435-8 10 8M46 62l8 10m-8 288 8 10" />
                 </g>
-                <g fill="#78927d" font-family="monospace" font-size="10">
-                  <text x="286" y="30">12 400</text>
-                  <text x="36" y="235" transform="rotate(-90 36 235)">
-                    9 800
-                  </text>
-                </g>
                 <path
                   d="M80 67H525V365H80Z"
                   fill="#fafbf5"
@@ -1376,10 +1298,10 @@
                   <path d="M407 242h83v67h-83zM430 242v67" />
                 </g>
                 <g
-                  fill="#819987"
+                  fill="#526d57"
                   font-family="monospace"
                   text-anchor="middle"
-                  font-size="10"
+                  font-size="16"
                 >
                   <text x="120" y="105">01</text>
                   <text x="335" y="180">ГОСТИНАЯ</text>
@@ -1396,18 +1318,13 @@
                   stroke-width="2"
                 />
               </svg>
-              <div class="plan-label">
-                <span class="mono">Фрагмент проекта</span
-                ><strong>Жилое пространство</strong
-                ><span class="mono">Схема · не в масштабе</span>
-              </div>
             </div>
             <div class="visual-bottom">
               <div>
                 <span class="mono">Пример чертежа</span
-                ><strong>Архитектурный план</strong>
+                ><strong>Схема планировки</strong>
               </div>
-              <span class="visual-index">ПЛАН 01</span>
+              <span class="visual-index">НЕ В МАСШТАБЕ</span>
             </div>
           </div>
         </div>
