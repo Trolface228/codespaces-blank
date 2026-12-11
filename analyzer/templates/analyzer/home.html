@@ -303,6 +303,10 @@
           background-color 0.2s ease,
           box-shadow 0.2s ease;
       }
+      .button > span {
+        display: inline-block;
+        transition: transform 0.25s ease;
+      }
       .button:hover {
         background: #30654f;
         box-shadow: 0 5px 16px #173a2b20;
@@ -591,11 +595,25 @@
         min-width: 0;
         min-height: 176px;
         padding: 24px;
+        position: relative;
         background: var(--surface);
         border: 1px solid var(--line);
         transition:
-          border-color 0.2s ease,
-          box-shadow 0.2s ease;
+          border-color 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .feature::before {
+        position: absolute;
+        top: 26px;
+        right: 24px;
+        width: 26px;
+        height: 2px;
+        background: var(--accent);
+        content: "";
+        opacity: 0.55;
+        transition:
+          width 0.3s ease,
+          opacity 0.3s ease;
       }
       .feature-num {
         color: var(--quiet);
@@ -813,6 +831,13 @@
         .feature:hover {
           border-color: var(--accent);
           box-shadow: var(--shadow);
+        }
+        .feature:hover::before {
+          width: 38px;
+          opacity: 1;
+        }
+        .button:hover > span {
+          transform: translateY(3px);
         }
       }
       @media (max-width: 900px) {
@@ -1040,23 +1065,21 @@
       <section class="hero">
         <div class="wrap hero-grid">
           <div>
-            <div class="eyebrow mono">Работа с планами / DWG · DXF</div>
+            <div class="eyebrow mono">Прототип / DWG · DXF</div>
             <h1>
-              Архитектура<br />начинается<br /><span class="serif"
-                >с чертежа.</span
-              >
+              Чертежи,<br />помещения,<br /><span class="serif">площади.</span>
             </h1>
             <p class="hero-copy">
-              Инструменты для работы с планировками: от помещений и площадей до
-              показателей проекта.
+              Прототип сервиса для архитектурных планов. Анализ файлов пока в
+              разработке.
             </p>
             <div class="actions">
               <a class="button" href="#upload"
-                >Выбрать чертёж <span aria-hidden="true">↗</span></a
-              ><a class="text-link" href="#features">Узнать больше ↓</a>
+                >Выбрать чертёж <span aria-hidden="true">↓</span></a
+              ><a class="text-link" href="#features">Что планируется ↓</a>
             </div>
             <div class="hero-meta mono">
-              <span>DWG / DXF</span><span>Архитектура и данные</span>
+              <span>DWG / DXF</span><span>Архитектурные планы</span>
             </div>
           </div>
           <div
@@ -1152,7 +1175,7 @@
             </div>
             <div class="visual-bottom">
               <div>
-                <span class="mono">В центре внимания</span
+                <span class="mono">Пример чертежа</span
                 ><strong>Архитектурный план</strong>
               </div>
               <span class="visual-index">ПЛАН 01</span>
@@ -1163,8 +1186,8 @@
       <div class="strip">
         <div class="wrap strip-inner">
           <div class="strip-item">
-            <strong>От чертежа к данным</strong
-            ><span class="mono">Архитектурный чертёж</span>
+            <strong>Помещения</strong
+            ><span class="mono">Названия и площади</span>
           </div>
           <div class="strip-item">
             <strong>DWG / DXF</strong><span class="mono">Форматы чертежей</span>
@@ -1173,7 +1196,7 @@
             <strong>2D</strong><span class="mono">Планировочные решения</span>
           </div>
           <div class="strip-item">
-            <strong>Данные</strong><span class="mono">Структура проекта</span>
+            <strong>Проект</strong><span class="mono">Сводные показатели</span>
           </div>
         </div>
       </div>
@@ -1196,8 +1219,7 @@
                 <span class="step mono">Ваш проект / 01</span>
                 <h3>Добавьте чертёж</h3>
                 <p>
-                  Файл остаётся на вашем устройстве. Обработка чертежей пока в
-                  разработке.
+                  Файл остаётся на вашем устройстве и никуда не отправляется.
                 </p>
               </div>
               <div>
@@ -1208,8 +1230,7 @@
                 <div class="notice">
                   <b>↗</b
                   ><span
-                    >Выбор файла — демонстрация. Отправка и анализ пока не
-                    подключены.</span
+                    >Выбор файла — демонстрация. Анализ пока не подключён.</span
                   >
                 </div>
               </div>
@@ -1256,10 +1277,10 @@
             <div class="section-kicker mono">02 / Возможности</div>
             <div>
               <h2 class="section-title">
-                Что можно узнать<br /><span class="serif">из плана.</span>
+                Что планируем<br /><span class="serif">добавить.</span>
               </h2>
               <p class="section-intro">
-                Какие данные о проекте мы планируем получать из чертежа.
+                Инструменты, которые могут появиться в следующих версиях.
               </p>
             </div>
           </div>
@@ -1311,12 +1332,12 @@
                 03 / Взгляд на данные
               </div>
               <h2 class="section-title">
-                Показатели <span class="serif">проекта.</span>
+                Пример <span class="serif">аналитики.</span>
               </h2>
             </div>
             <p class="section-intro">
-              Так может выглядеть структура будущей аналитики. Значения ниже
-              приведены для примера.
+              Пример данных о помещениях и площадях. Анализ чертежей ещё не
+              подключён.
             </p>
           </div>
           <div class="example">
@@ -1375,12 +1396,10 @@
         <div class="wrap closing-inner">
           <div>
             <div class="mono">DWG Analyzer / Архитектурная аналитика</div>
-            <h2>
-              У каждого проекта<br />есть <span class="serif">свой план.</span>
-            </h2>
+            <h2>Выберите<br /><span class="serif">чертёж.</span></h2>
           </div>
           <a class="button button-light" href="#upload"
-            >Выбрать чертёж <span aria-hidden="true">↗</span></a
+            >Выбрать чертёж <span aria-hidden="true">↓</span></a
           >
         </div>
       </section>
